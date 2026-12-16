@@ -553,6 +553,7 @@ export function buildIndusDrawers(eng) {
           <text x="86" y="${active ? 66.4 : 65.8}" text-anchor="middle" fill="${active ? "#ffffff" : "#d4dce4"}" font-size="6.1" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
         </g>
 
+        ${c.terms.includes("53") ? `<g><rect x="131" y="7" width="27" height="112" rx="3" fill="url(#gTesysBody)" stroke="#14181d"/><text x="144" y="11" text-anchor="middle" fill="#ffffff" font-size="5">AUX</text>${[20,48,76,104].map(y=>screwPocket(144,y,4.3)).join("")}<text x="144" y="35" text-anchor="middle" fill="${active ? "#34d399" : "#cbd5e1"}" font-size="7">NO</text><text x="144" y="91" text-anchor="middle" fill="${active ? "#cbd5e1" : "#34d399"}" font-size="7">NC</text></g>` : ""}
         <!-- QR code blanc fidèle photo 050 + légende contacts -->
         <rect x="11" y="86.5" width="10" height="10" rx="1" fill="#e2e8f0"/>
         <rect x="12.2" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
