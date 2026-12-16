@@ -156,7 +156,7 @@ export function geo(c) {
       };
     case "contactor":
       return {
-        w: 132,
+        w: c.terms.includes("53") ? 160 : 132,
         h: 126,
         t: [
           ["A1", 18, 12, "u"],
@@ -167,6 +167,7 @@ export function geo(c) {
           ["14", 50, 114, "d"],
           ["22", 82, 114, "d"],
           ["34", 114, 114, "d"],
+          ...(c.terms.includes("53") ? [["53",144,20,"r"],["54",144,48,"r"],["61",144,76,"r"],["62",144,104,"r"]] : []),
         ],
       };
     case "timer":
