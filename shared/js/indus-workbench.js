@@ -189,8 +189,10 @@ class IndusEngine {
         if (c.on || c.manualPush) {
           union(T("13"), T("14"));
           union(T("33"), T("34"));
+          if (c.terms.includes("53")) union(T("53"), T("54"));
         } else {
           union(T("21"), T("22"));
+          if (c.terms.includes("61")) union(T("61"), T("62"));
         }
       } else if (c.type === "timer") {
         if (c.timedOut) {
@@ -479,7 +481,9 @@ export function initIndusWorkbench({
   const hl = $("hl"); // couche poignées d'angles des câbles
   const gh = $("gh");
 
-  const catalog = assets?.connectors?.catalog || INDUS_CATALOG.filter((item) => allowedKeys.includes(item.key));
+  const baseCatalog = assets?.connectors?.catalog || INDUS_CATALOG.filter((item) => allowedKeys.includes(item.key));
+  const withAux = (c) => { if (labKind === "tp2" && c.type === "contactor") c.terms = [...new Set([...c.terms, "53", "54", "61", "62"])]; return c; };
+  const catalog = baseCatalog.map(item => labKind === "tp2" && item.key === "contactor" ? {...item, name: "Contacteur LC1D + auxiliaire", desc: item.desc + " · 53-54 NO / 61-62 NC", create: (...args) => withAux(item.create(...args))} : item);
 
   let wireCol = "#d92626"; // 1 mm² Rouge AC par défaut
   let selectedWireIdx = -1;
@@ -970,6 +974,8 @@ export function initIndusWorkbench({
         addContact(T("13"), T("14"), c.id, "NO", "13", "14");
         addContact(T("33"), T("34"), c.id, "NO", "33", "34");
         addContact(T("21"), T("22"), c.id, "NF", "21", "22");
+        if (c.terms.includes("53")) addContact(T("53"), T("54"), c.id, "NO", "53", "54");
+        if (c.terms.includes("61")) addContact(T("61"), T("62"), c.id, "NF", "61", "62");
       } else if (c.type === "timer") {
         addContact(T("55"), T("56"), c.id, "TNF", "55", "56");
         addContact(T("67"), T("68"), c.id, "TNO", "67", "68");
@@ -2416,7 +2422,7 @@ export function initIndusWorkbench({
     initialComps.forEach(({ key, id, x, y }) => {
       const def = INDUS_CATALOG.find((k) => k.key === key);
       if (!def) return;
-      const comp = def.create(id, 1);
+      const comp = withAux(def.create(id, 1));
       eng.comps.push(comp);
       placeComp(comp, x, y);
     });
@@ -2586,6 +2592,7 @@ export function initIndusWorkbench({
         pressed: false,
         tripped: false,
       });
+      withAux(comp);
       eng.comps.push(comp);
       placeComp(comp, sc.x ?? 420, sc.y ?? 327);
     });
